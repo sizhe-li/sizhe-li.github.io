@@ -11,3 +11,5 @@ _posts/2015-10-20-math.md
 _sass/font-awesome/*.scss
 # formatted differently by the Liquid plugin's parser versions (CI vs. local); al-folio template file
 _layouts/bib.liquid
+# self-contained static page, built elsewhere
+safety-in-embodied-programming/**

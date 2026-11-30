@@ -277,6 +277,11 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # unlisted draft page: a plain static folder, linked from nowhere, kept out of the sitemap
+  - scope:
+      path: "safety-in-embodied-programming"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
@@ -286,7 +291,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/js/search/*.js"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "safety-in-embodied-programming/*"]
   uglifier_args:
     harmony: true
 
