@@ -1,0 +1,44 @@
+/*
+ * Homepage (_layouts/about.liquid): the contact icons under the name.
+ * They are styled here, not in _sass/_base.scss, because this file's link carries a hash of its contents.
+ * The link to main.css does not, so for up to ten minutes after a deploy a returning visitor can get the new page
+ * with a cached, older main.css. A page that needs new rules from main.css looks broken until that cache expires.
+ * Kept in a subfolder so PurgeCSS (top-level assets/css only) leaves it alone.
+ */
+
+.about-page .about-header .social {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  text-align: left;
+}
+
+.about-page .about-header .contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.about-page .about-header .contact-icons a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--global-text-color);
+}
+
+.about-page .about-header .contact-icons a:hover {
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+@media (max-width: 575px) {
+  .about-page .about-header .social {
+    margin-top: 0.5rem;
+  }
+
+  .about-page .about-header .contact-icons {
+    gap: 0.4rem;
+    font-size: 1.05rem;
+  }
+}

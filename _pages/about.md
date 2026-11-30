@@ -17,8 +17,8 @@ profile:
 news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
-featured_post: /blog/2026/embodied-programming-through-vision/ # blog post featured at the top of the blog tile, beside the text (its URL); delete to list posts only
-featured_post_teaser: featured_post/embodied-programming.liquid # optional animated picture for that post, from _includes/
+featured_post: /blog/2026/embodied-programming-through-vision/ # blog post shown as a card under the intro (its URL); delete to hide
+featured_post_teaser: featured_post/embodied-programming.liquid # optional animated picture for that card, from _includes/
 mentees:
   - name: Evan Kim
     url: https://www.evn.kim/

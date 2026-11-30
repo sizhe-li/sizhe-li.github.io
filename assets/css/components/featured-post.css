@@ -1,32 +1,36 @@
 /*
  * Featured blog post on the homepage: _includes/featured_post.liquid
  * and its picture, _includes/featured_post/embodied-programming.liquid.
- * The card sits at the top of the blog tile (.about-blog, styled in _sass/_base.scss).
  * Kept outside _sass and in a subfolder so PurgeCSS (top-level assets/css only) leaves it alone.
  * Don't use calc(var(...)) here: the production CSS minifier breaks it.
  */
 
 /* the site colors every span and div with the text color; let them inherit inside the card */
-:where(.featured-post) span,
-:where(.featured-post) div {
+:where(.featured-post, .featured-pill) span,
+:where(.featured-post, .featured-pill) div {
   color: inherit;
 }
 
-/* ---------- card: the picture above the text ---------- */
+/* ---------- card ---------- */
 
 .featured-post {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 340px minmax(0, 1fr);
   margin: 0;
   overflow: hidden;
   color: var(--global-text-color);
   text-decoration: none;
   background: var(--global-bg-color);
   border: 1px solid var(--global-divider-color);
-  border-radius: 4px;
+  border-radius: 8px;
   transition:
     border-color 0.2s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.featured-post--text {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .featured-post:hover,
@@ -37,29 +41,14 @@
   box-shadow: 0 14px 32px -20px rgba(0, 0, 0, 0.45);
 }
 
-/* inside the blog tile the tile draws the frame */
-.about-blog .featured-post,
-.about-blog .featured-post:hover,
-.about-blog .featured-post:focus-visible {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
 .featured-post__media {
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 0;
-  padding: 0.9rem;
+  padding: 1.05rem 1.1rem;
   background: #f7f8fa;
-  border-bottom: 1px solid var(--global-divider-color);
-  transition: background-color 0.2s ease;
-}
-
-.featured-post:hover .featured-post__media,
-.featured-post:focus-visible .featured-post__media {
-  background: #f1f3f6;
+  border-right: 1px solid var(--global-divider-color);
 }
 
 .featured-post__thumb {
@@ -75,9 +64,9 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-width: 0;
-  padding: 1rem 1.1rem 1.1rem;
+  padding: 1.3rem 1.6rem;
 }
 
 .featured-post__kicker {
@@ -90,7 +79,8 @@
   color: var(--global-text-color-light);
 }
 
-.featured-post__badge {
+.featured-post__badge,
+.featured-pill__badge {
   display: inline-block;
   flex: none;
   padding: 0.14rem 0.52rem 0.1rem;
@@ -105,7 +95,7 @@
 }
 
 .featured-post__title {
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   font-weight: 500;
   line-height: 1.25;
   color: var(--global-text-color);
@@ -121,20 +111,28 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--global-theme-color);
 }
 
-.featured-post__arrow {
+.featured-post__arrow,
+.featured-pill__arrow {
   display: inline-block;
   transition: transform 0.2s ease;
 }
 
 .featured-post:hover .featured-post__arrow,
-.featured-post:focus-visible .featured-post__arrow {
+.featured-post:focus-visible .featured-post__arrow,
+.featured-pill:hover .featured-pill__arrow {
   transform: translateX(4px);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .featured-post:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* ---------- picture: act("...") -> video plan -> body programs ---------- */
@@ -336,24 +334,80 @@
   }
 }
 
-/* ---------- tablets: the tile is as wide as the page, so the picture goes beside the text ----------
-   (the same widths at which the homepage is one column: see .about-page in _sass/_base.scss) */
+/* ---------- compact link at the top of the page, phones only ---------- */
 
-@media (min-width: 576px) and (max-width: 819px) {
+.featured-pill {
+  display: none;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (min-width: 576px) and (max-width: 767px) {
   .featured-post {
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: 290px minmax(0, 1fr);
   }
 
-  .featured-post--text {
+  .featured-post__copy {
+    padding: 1.1rem 1.2rem;
+  }
+
+  .featured-post__title {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .featured-post {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .featured-post__media {
-    border-right: 1px solid var(--global-divider-color);
-    border-bottom: 0;
+    padding: 0.9rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--global-divider-color);
   }
 
   .featured-post__copy {
-    padding: 1.1rem 1.3rem;
+    gap: 0.4rem;
+    padding: 0.95rem 1rem 1.05rem;
+  }
+
+  .featured-post__title {
+    font-size: 1.15rem;
+  }
+
+  .featured-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.9rem;
+    padding: 0.55rem 0.85rem 0.55rem 0.5rem;
+    font-size: 0.82rem;
+    line-height: 1.3;
+    color: var(--global-text-color);
+    text-decoration: none;
+    background: var(--global-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+  }
+
+  .featured-pill:hover,
+  .featured-pill:focus-visible {
+    color: var(--global-text-color);
+    text-decoration: none;
+    border-color: rgba(163, 31, 52, 0.45);
+  }
+
+  .featured-pill__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .featured-pill__arrow {
+    color: var(--global-theme-color);
   }
 }

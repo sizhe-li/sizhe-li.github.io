@@ -1,6 +1,5 @@
 {%- comment -%}
-  Featured blog post on the homepage: one card, all of it a link to the post. The homepage layout
-  (_layouts/about.liquid) puts it at the top of the blog tile, beside the text.
+  Featured blog post on the homepage: one card, all of it a link to the post.
   Choose the post in the page's front matter (see _pages/about.md):
     featured_post: /blog/2026/embodied-programming-through-vision/   # the post's URL
     featured_post_teaser: featured_post/embodied-programming.liquid  # optional picture, from _includes/
@@ -8,6 +7,7 @@
   Title and date come from the post. The badge reads "New" for 60 days after
   the post date (counted when the site is built), then "Featured".
   If no post has that URL, nothing is rendered.
+  variant="pill" renders a one-line link instead; the homepage shows it at the top on phones.
   Styles: assets/css/components/featured-post.css
   The prettier-ignore below keeps Prettier from dropping the double braces of the variable
   include path, which Jekyll needs.
@@ -25,28 +25,39 @@
   {%- else -%}
     {%- assign fp_badge = 'Featured' -%}
   {%- endif -%}
-  <link rel="stylesheet" href="{{ '/assets/css/components/featured-post.css' | relative_url | bust_file_cache }}">
-  <a
-    class="featured-post{% unless page.featured_post_teaser or fp.thumbnail %} featured-post--text{% endunless %}"
-    href="{{ fp.url | relative_url }}"
-    aria-labelledby="featured-post-title"
-    aria-describedby="featured-post-kicker"
-  >
-    {%- if page.featured_post_teaser -%}
-      <!-- prettier-ignore -->
-      <span class="featured-post__media" aria-hidden="true">{% include {{ page.featured_post_teaser }} %}</span>
-    {%- elsif fp.thumbnail -%}
-      <span class="featured-post__media" aria-hidden="true">
-        <img class="featured-post__thumb" src="{{ fp.thumbnail | relative_url }}" alt="" loading="lazy">
+  {%- unless featured_post_css_linked -%}
+    <link rel="stylesheet" href="{{ '/assets/css/components/featured-post.css' | relative_url | bust_file_cache }}">
+    {%- assign featured_post_css_linked = true -%}
+  {%- endunless -%}
+  {%- if include.variant == 'pill' -%}
+    <a class="featured-pill" href="{{ fp.url | relative_url }}">
+      <span class="featured-pill__badge">{{ fp_badge }}</span>
+      <span class="featured-pill__title">{{ fp.title }}</span>
+      <span class="featured-pill__arrow" aria-hidden="true">→</span>
+    </a>
+  {%- else -%}
+    <a
+      class="featured-post{% unless page.featured_post_teaser or fp.thumbnail %} featured-post--text{% endunless %}"
+      href="{{ fp.url | relative_url }}"
+      aria-labelledby="featured-post-title"
+      aria-describedby="featured-post-kicker"
+    >
+      {%- if page.featured_post_teaser -%}
+        <!-- prettier-ignore -->
+        <span class="featured-post__media" aria-hidden="true">{% include {{ page.featured_post_teaser }} %}</span>
+      {%- elsif fp.thumbnail -%}
+        <span class="featured-post__media" aria-hidden="true">
+          <img class="featured-post__thumb" src="{{ fp.thumbnail | relative_url }}" alt="" loading="lazy">
+        </span>
+      {%- endif -%}
+      <span class="featured-post__copy">
+        <span class="featured-post__kicker" id="featured-post-kicker">
+          <span class="featured-post__badge">{{ fp_badge }}</span>
+          <span class="featured-post__date">Blog post · {{ fp.date | date: '%b %d, %Y' }}</span>
+        </span>
+        <span class="featured-post__title" id="featured-post-title">{{ fp.title }}</span>
+        <span class="featured-post__cta">Read the post <span class="featured-post__arrow" aria-hidden="true">→</span></span>
       </span>
-    {%- endif -%}
-    <span class="featured-post__copy">
-      <span class="featured-post__kicker" id="featured-post-kicker">
-        <span class="featured-post__badge">{{ fp_badge }}</span>
-        <span class="featured-post__date">Blog post · {{ fp.date | date: '%b %d, %Y' }}</span>
-      </span>
-      <span class="featured-post__title" id="featured-post-title">{{ fp.title }}</span>
-      <span class="featured-post__cta">Read the post <span class="featured-post__arrow" aria-hidden="true">→</span></span>
-    </span>
-  </a>
+    </a>
+  {%- endif -%}
 {%- endif -%}

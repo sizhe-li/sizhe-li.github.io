@@ -1,12 +1,7 @@
 ---
 layout: default
 ---
-{% comment %}
-  The homepage. On a wide window it has two columns: the text (name, contact links, intro, news, mentorship) and,
-  beside it, a column of two tiles (the photo, then the blog). Selected publications run the full width below.
-  On tablets and phones the same blocks stack in one column: name beside the photo, intro, blog, news, mentorship.
-  The styles are in _sass/_base.scss (.about-page) and, for the featured post, assets/css/components/featured-post.css.
-{% endcomment %}
+<link rel="stylesheet" href="{{ '/assets/css/components/home.css' | relative_url | bust_file_cache }}">
 <div class="post about-page">
   <article>
     <div class="about-overview{% if page.profile.align == 'left' %} about-overview-photo-left{% endif %}">
@@ -29,100 +24,65 @@ layout: default
           {% endif %}
         </header>
         <div class="about-body">
+          {%- include featured_post.liquid variant="pill" -%}
           {{ content }}
         </div>
-
-        <!-- News -->
-        {% if page.news and site.announcements.enabled %}
-          <section class="about-news" aria-labelledby="news-heading">
-            <h2 id="news-heading" class="about-section-heading">
-              <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-            </h2>
-            {% include news.liquid limit=true %}
-          </section>
-        {% endif %}
-
-        {% if page.mentees %}
-          <section class="mentorship-section" aria-labelledby="student-mentorship-heading">
-            <h2 id="student-mentorship-heading" class="about-section-heading">Student Mentorship</h2>
-            <ul class="mentee-list">
-              {% for mentee in page.mentees %}
-                <li>
-                  <a href="{{ mentee.url }}" rel="external nofollow noopener" target="_blank">{{ mentee.name }}</a>
-                  <span>{{ mentee.affiliation }}</span>
-                </li>
-              {% endfor %}
-            </ul>
-          </section>
-        {% endif %}
       </div>
-
-      <div class="about-rail">
-        {% if page.profile %}
-          <aside class="profile" aria-label="Profile photo">
-            {% if page.profile.image %}
-              {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-              {% if page.profile.image_circular %}
-                {% assign profile_image_class = 'img-fluid rounded-circle' %}
-              {% else %}
-                {% assign profile_image_class = 'img-fluid rounded' %}
-              {% endif %}
-              {% assign profile_alt = site.first_name | append: ' ' | append: site.last_name | strip %}
-              {% assign sizes = '(min-width: 820px) 300px, (min-width: 576px) 168px, 112px' %}
-              {%
-                include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile_alt
-                cache_bust=true
-              %}
+      {% if page.profile %}
+        <aside class="profile" aria-label="Profile photo">
+          {% if page.profile.image %}
+            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+            {% if page.profile.image_circular %}
+              {% assign profile_image_class = 'img-fluid rounded-circle' %}
+            {% else %}
+              {% assign profile_image_class = 'img-fluid rounded' %}
             {% endif %}
-            {% if page.profile.more_info %}
-              <div class="more-info">{{ page.profile.more_info }}</div>
-            {% endif %}
-          </aside>
-        {% endif %}
-
-        <!-- Blog: the featured post (featured_post in the page's front matter), then the other recent posts -->
-        {% if page.featured_post or site.latest_posts.enabled %}
-          <section class="about-blog" aria-labelledby="blog-heading">
-            <h2 id="blog-heading" class="about-blog__heading{% if page.featured_post %} sr-only{% endif %}">Blog</h2>
-            {% include featured_post.liquid %}
-            {% if site.latest_posts.enabled %}
-              {% assign more_posts_limit = site.latest_posts.limit | default: 3 %}
-              {% assign more_posts_shown = 0 %}
-              <ul class="about-blog__more">
-                {% for item in site.posts %}
-                  {% if item.homepage == 'hidden' or item.url == page.featured_post %}
-                    {% continue %}
-                  {% endif %}
-                  {% if more_posts_shown >= more_posts_limit %}
-                    {% break %}
-                  {% endif %}
-                  {% assign more_posts_shown = more_posts_shown | plus: 1 %}
-                  {% if item.redirect == blank %}
-                    {% assign more_post_href = item.url | relative_url %}
-                  {% elsif item.redirect contains '://' %}
-                    {% assign more_post_href = item.redirect %}
-                  {% else %}
-                    {% assign more_post_href = item.redirect | relative_url %}
-                  {% endif %}
-                  <li>
-                    <a
-                      href="{{ more_post_href }}"
-                      {% if item.redirect contains '://' %}
-                        target="_blank" rel="noopener"
-                      {% endif %}
-                    >
-                      <span class="about-blog__more-title">{{ item.title }}</span>
-                      <span class="about-blog__more-date">{{ item.date | date: '%b %d, %Y' }}</span>
-                    </a>
-                  </li>
-                {% endfor %}
-              </ul>
-            {% endif %}
-            <a class="about-blog__all" href="{{ '/blog/' | relative_url }}"> All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> </a>
-          </section>
-        {% endif %}
-      </div>
+            {% assign profile_alt = site.first_name | append: ' ' | append: site.last_name | strip %}
+            {% assign sizes = '(min-width: 768px) 210px, (min-width: 576px) 168px, 112px' %}
+            {%
+              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile_alt
+              cache_bust=true
+            %}
+          {% endif %}
+          {% if page.profile.more_info %}
+            <div class="more-info">{{ page.profile.more_info }}</div>
+          {% endif %}
+        </aside>
+      {% endif %}
     </div>
+
+    <!-- Featured blog post (set featured_post in the page's front matter) -->
+    {% include featured_post.liquid %}
+
+    <!-- News -->
+    {% if page.news and site.announcements.enabled %}
+      <h2 class="about-section-heading">
+        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
+      </h2>
+      {% include news.liquid limit=true %}
+    {% endif %}
+
+    <!-- Latest posts -->
+    {% if site.latest_posts.enabled %}
+      <h2 class="about-section-heading">
+        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Blog</a>
+      </h2>
+      {% include latest_posts.liquid %}
+    {% endif %}
+
+    {% if page.mentees %}
+      <section class="mentorship-section" aria-labelledby="student-mentorship-heading">
+        <h2 id="student-mentorship-heading" class="about-section-heading">Student Mentorship</h2>
+        <ul class="mentee-list">
+          {% for mentee in page.mentees %}
+            <li>
+              <a href="{{ mentee.url }}" rel="external nofollow noopener" target="_blank">{{ mentee.name }}</a>
+              <span>{{ mentee.affiliation }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
