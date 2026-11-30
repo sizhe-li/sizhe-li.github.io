@@ -2695,6 +2695,34 @@ d-article p.ep-act--turn + h1 {
   }
 }
 
+/* ---------- work-in-progress note ----------
+   In the post it is a plain note above the text; the script moves it above the title, where it is a thin band across
+   the top of the page. */
+
+d-article .ep-wip {
+  margin: 0 0 1.4rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  background: #f8edef;
+  border-left: 3px solid var(--global-theme-color, #a31f34);
+  border-radius: 4px;
+}
+
+.ep-wip.is-band {
+  padding: 8px 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  color: #1b2328;
+  background: #f8edef;
+  border-bottom: 1px solid rgba(163, 31, 52, 0.18);
+}
+
+.ep-wip.is-band strong {
+  color: var(--global-theme-color, #a31f34);
+}
+
 /* ---------- narrow figures ----------
    The text column is 704px on a laptop, about 470-510px on small laptops and tablets, and the screen width on phones. */
 

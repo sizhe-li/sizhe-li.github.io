@@ -16,6 +16,8 @@ bibliography: blogs.bib
 
 <link rel="stylesheet" href="{{ '/assets/css/posts/embodied-programming.css' | relative_url | bust_file_cache }}">
 
+<div class="ep-wip" role="note"><strong>Work in progress.</strong> This post is still being edited and may change.</div>
+
 Today I gave a talk at Brown's Carney Institute for Brain Science. Thank you to everyone who came. This post is a written version of the talk.
 
 Prologue

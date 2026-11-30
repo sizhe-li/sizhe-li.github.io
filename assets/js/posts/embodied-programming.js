@@ -1318,6 +1318,16 @@
     refresh();
   }
 
+  /* ------------------------------------------------------------------ work-in-progress note
+     A note in the post (div.ep-wip), moved above the title so it reads as a thin band across the top of the page. */
+  function initWip() {
+    var note = $("d-article .ep-wip");
+    var title = $("d-title");
+    if (!note || !title) return;
+    title.parentNode.insertBefore(note, title);
+    note.classList.add("is-band");
+  }
+
   var INIT = {
     stepper: initStepper,
     slots: initSlots,
@@ -1346,6 +1356,11 @@
       initActs();
     } catch (err) {
       if (window.console) console.error("embodied-programming contents bar failed", err);
+    }
+    try {
+      initWip();
+    } catch (err) {
+      if (window.console) console.error("embodied-programming note failed", err);
     }
   }
 
