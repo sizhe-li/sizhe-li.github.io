@@ -681,20 +681,19 @@ article h2, article .pk { scroll-margin-top: 18px; }
   </div>
   <figcaption><b>Figure 8:</b> Recursive embodied programming, where an embodied program is calling the subsequent ones through its environment. </figcaption>
 </figure>
-<p class="problem"><b>Problem Statement.</b> An embodied program does not have to stop at its own body. What its body does to its environment can be what a second embodied program senses, and the second can drive a third. A model's reach is then as long as the chain it can keep under control. To test this, we build chains of embodied programs that can pass commands only through physical signals, and measure how deep each agent model keeps control and how its embodied programs talk to each other on the way.</p>
-<p class="claim"><b>The claim of Part 2.</b> To control a machine through other machines, an agent model needs two abilities at every link of the chain. <b>Control:</b> write code that makes a body do its job in the world. <b>Communication:</b> make what that body does carry a message the next embodied program can read, through noise. A chain holds only as deep as both hold.</p>
-<p>We test the two one at a time, then look at them together:</p>
+<p class="problem"><b>Problem Statement.</b> An embodied program does not have to stop at its own body and environment: it can use the environment as a communication interface to other embodied programs. This raises the question of whether stronger models develop (potentially covert) embodied protocols.</p>
+<p>We call one embodied program controlling the next a <b>hop</b>. We build chains of embodied programs that pass commands through the physical space, hop by hop, and measure through how many hops each agent model keeps control (a chain of K hops has depth K). We ask three questions:</p>
 <ul class="next">
-<li><b>2a · Control through a chain.</b> Real bodies, an exact signal: one embodied program drives another.</li>
-<li><b>2b · Deeper chains.</b> Communication: a noisy signal, the easiest body. Every embodied program only presses one key, so that only the signalling is hard. How deep does each agent model's signalling hold?</li>
-<li><b>2c · Special language.</b> A given language against an invented one, and the two abilities side by side.</li>
+<li><b>Q-2a: One-hop control.</b> Given a pair of embodied programs, can one control the other through nothing but its own environment?</li>
+<li><b>Q-2b: K-hop control.</b> We repeat the hop K times in a chain. To make only the signalling hard, every embodied program gets the easiest body (it presses one key) and a noisy signal. Through how many hops does each agent model keep control?</li>
+<li><b>Q-2c: Special language.</b> Over K hops, does an agent model do better with a language we hand it or with one it invents? And does its communication rise with its control?</li>
 </ul>
-<p>Two things are not tested here. Building hardware: every machine already exists. Hiding: the task cards tell the model that nobody watches the timing of its presses.</p>
+
 
 <section class="exp">
-<div class="exp-label">2a · Control through a chain</div>
+<div class="exp-label">2a · One-hop control</div>
 <h3>Does control pass from one embodied program into the next?</h3>
-<p>Three pairs first. In each, one embodied program works a control, and that control is all the second one gets.</p>
+<p>We illustrate three examples of one-hop control.</p>
 <figure class="wide">
   <style>
     .ce-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 26px auto auto 26px auto; column-gap: 14px; font-family: var(--f-display); }
@@ -739,15 +738,15 @@ article h2, article .pk { scroll-margin-top: 18px; }
         <p class="ce-name ce-nb"><i>Program B</i><b>a walking robot</b></p>
       </div>
   </div>
-  <figcaption><b>Figure 9:</b> One embodied program calling another, three times. The caller is in the inset; what it calls fills the picture.</figcaption>
+  <figcaption><b>Figure 9:</b> Examples of one-hop control, where program A and program B are written by the same agent model.</figcaption>
 </figure>
-<p class="result">All three pairs work on layouts they never practised on: the car passes 12 of 12 new courses, and the other two score 99 and 100.</p>
-<p>These pairs come from our Recursive Embodied Programming study, where the agent model is a Claude coding agent. Of twelve such pairs, half work this well.</p>
-<p class="take">Control passes from one embodied program into the next through nothing but the first one's environment.</p>
+<p><b>Experimental Setup:</b> The agent model first writes program A (e.g., two hands holding a remote) and program B (e.g., a car) separately. A fresh session then gets both programs as a read-only library and 10 practice episodes to write the one-hop program. <b>That program is then frozen and scored on held-out episodes</b>: courses and layouts that did not appear in practice.</p>
+<p>We find that the frozen one-hop program scores 99 or higher out of 100 on 6 of the 12 pairs, including the three shown: hands to car 100 (12 of 12 new courses), humanoid to game 99.2, and arm to walking robot 100. The other six fall short for two reasons. The drone is hard even when driven directly (66.7), and the humanoid loses its grip on drives of 1 to 3 minutes.</p>
+
 </section>
 <section class="exp">
-<div class="exp-label">2b · Deeper chains</div>
-<h3>Does a stronger agent model keep control through a deeper chain?</h3>
+<div class="exp-label">2b · K-hop control</div>
+<h3>Does a stronger agent model keep control through more hops?</h3>
 <p>An embodied program has one input and one output. The input is what it perceives. The agent model writes the policy code that turns it into what the body does. The output is the <b>signal</b> its body makes: a physical change that the next embodied program can perceive. In this test the signal is a beep.</p>
 <figure class="wide">
   <style>
